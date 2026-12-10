@@ -105,12 +105,14 @@ function shoot(payload, outPath, attempts = 3) {
     ], { stdio: 'ignore' });
 
     if (r.error) throw r.error;
-    if (existsSync(outPath)) return (readFileSync(outPath).length / 1024).toFixed(1);
 
-    if (i < attempts) {
-      /* Block briefly without pulling in a timers import. */
-      const until = Date.now() + 1200;
-      while (Date.now() < until) { /* wait */ }
+    /* Poll rather than check once. Edge has exited by the time spawnSync
+       returns, but the project lives in a OneDrive folder and the file can
+       take a moment to become visible — the failures were cards that then
+       turned up on disk a second later. */
+    const deadline = Date.now() + 4000;
+    while (Date.now() < deadline) {
+      if (existsSync(outPath)) return (readFileSync(outPath).length / 1024).toFixed(1);
     }
   }
 

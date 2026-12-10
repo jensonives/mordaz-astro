@@ -884,6 +884,41 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   content:''; display:block; width:2.4rem; height:3px; background:var(--red); margin-bottom:.7rem;
 }
 
+/* ── tables in the reading column ─────────────────────────────────────
+   A piece that runs a numbers box needs one. Set in the display face, not
+   the reading face: these are figures to be scanned down a column, and the
+   serif's proportional numerals make that harder than it needs to be.
+
+   Below 48em the table scrolls inside itself rather than squeezing. A
+   six-column table at 375px either overflows the page or compresses each
+   column to two characters; scrolling keeps the rows legible and keeps the
+   page itself from scrolling sideways. */
+.read__col table{
+  width:100%; border-collapse:collapse; margin-block:2.2em;
+  font-family:var(--ff-display); font-size:.95rem; line-height:1.35;
+}
+.read__col thead th{
+  text-align:left; vertical-align:bottom;
+  font-variation-settings:'wdth' 90,'wght' 800;
+  font-size:var(--fs-meta); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--grey); padding:0 1rem .6rem 0; border-bottom:2px solid var(--ink);
+}
+.read__col tbody td{
+  padding:.75rem 1rem .75rem 0; border-bottom:1px solid var(--rule);
+  vertical-align:top;
+}
+.read__col thead th:last-child,
+.read__col tbody td:last-child{ padding-right:0; }
+.read__col tbody td:first-child{
+  font-variation-settings:'wdth' 88,'wght' 800; color:var(--ink);
+}
+.read__col tbody tr:last-child td{ border-bottom:2px solid var(--ink); }
+
+@media (max-width:48em){
+  .read__col table{ display:block; overflow-x:auto; font-size:.88rem; }
+  .read__col td, .read__col th{ white-space:nowrap; }
+}
+
 /* pull quote — the near-black note inside the reading column. */
 .pull{
   position:relative; margin-block:2.2em; padding:1.6rem 1.8rem;
