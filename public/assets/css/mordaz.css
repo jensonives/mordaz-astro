@@ -884,6 +884,28 @@ button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; 
   content:''; display:block; width:2.4rem; height:3px; background:var(--red); margin-bottom:.7rem;
 }
 
+/* ── lists and sub-headings in the reading column ─────────────────────
+   §2 resets every list on the site to list-style:none with no padding,
+   because the nav, the archive and the footer are all lists. Markdown
+   writes plain <ul>/<ol>, so prose lists inherited that reset and came
+   out as unindented lines with no bullets. Put list formatting back, but
+   only inside the reading column, and leave .bul its own treatment. */
+.read__col ul:not(.bul), .read__col ol{
+  padding-left:1.5em; margin-block:1.4em;
+}
+.read__col ul:not(.bul){ list-style:disc; }
+.read__col ol{ list-style:decimal; }
+.read__col li{ margin-bottom:.55em; }
+.read__col li::marker{ color:var(--red); }
+
+/* Sub-headings. h2 carries the red bar; h3 is the quieter step below it,
+   used for the posts inside a live page. */
+.read h3{
+  font-family:var(--ff-display); font-variation-settings:'wdth' 88,'wght' 800;
+  font-size:1.02rem; line-height:1.25; letter-spacing:.01em;
+  margin-top:2em; margin-bottom:.5em;
+}
+
 /* ── tables in the reading column ─────────────────────────────────────
    A piece that runs a numbers box needs one. Set in the display face, not
    the reading face: these are figures to be scanned down a column, and the
